@@ -9,10 +9,8 @@ import org.junit.Test;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
 
-/**
- * Тесты для ручки авторизации пользователя POST /api/auth/login
- */
-public class LoginUserTests extends BaseTest {
+
+public class LoginUserTest extends BaseTest {
 
     private User createdUser;
     private String accessToken;

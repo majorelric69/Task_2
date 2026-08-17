@@ -9,10 +9,8 @@ import java.util.Map;
 
 import static org.hamcrest.Matchers.*;
 
-/**
- * Тесты для ручки создания заказа POST /api/orders
- */
-public class CreateOrderTests extends BaseTest {
+
+public class CreateOrderTest extends BaseTest {
 
     private String accessToken;
     private User createdUser;

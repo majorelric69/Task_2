@@ -9,7 +9,7 @@ import java.util.Map;
 
 import static org.hamcrest.Matchers.*;
 
-public class GetOrdersTests extends BaseTest {
+public class GetOrdersTest extends BaseTest {
 
     private String accessToken;
     private User createdUser;

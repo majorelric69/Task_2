@@ -8,10 +8,8 @@ import org.junit.Test;
 
 import static org.hamcrest.Matchers.equalTo;
 
-/**
- * Тесты для ручки обновления данных пользователя PATCH /api/auth/user
- */
-public class UpdateUserTests extends BaseTest {
+
+public class UpdateUserTest extends BaseTest {
 
     private User createdUser;
     private String accessToken;
