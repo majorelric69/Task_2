@@ -30,7 +30,7 @@ public class CreateOrderTest extends BaseTest {
         Response registerResponse = registerUser(createdUser);
         accessToken = registerResponse.path("accessToken");
 
-        Map<String, Object> orderBody = createOrderBody(VALID_INGREDIENT_1, VALID_INGREDIENT_2);
+        Map<String, Object> orderBody = createOrderBody(validBunId, validIngredientId);
         Response response = createOrder(orderBody, accessToken);
 
         response.then()
@@ -48,7 +48,7 @@ public class CreateOrderTest extends BaseTest {
         Response registerResponse = registerUser(createdUser);
         accessToken = registerResponse.path("accessToken");
 
-        Map<String, Object> orderBody = createOrderBody(VALID_INGREDIENT_1, VALID_INGREDIENT_2);
+        Map<String, Object> orderBody = createOrderBody(validBunId);
         Response response = createOrder(orderBody, accessToken);
 
         response.then()
@@ -62,7 +62,7 @@ public class CreateOrderTest extends BaseTest {
     @DisplayName("Создание заказа без авторизации")
     @Description("Проверка создания заказа неавторизованным пользователем")
     public void createOrderWithoutAuthorizationTest() {
-        Map<String, Object> orderBody = createOrderBody(VALID_INGREDIENT_1, VALID_INGREDIENT_2);
+        Map<String, Object> orderBody = createOrderBody(validBunId, validIngredientId);
         Response response = createOrder(orderBody, null);
 
         response.then()
@@ -112,7 +112,7 @@ public class CreateOrderTest extends BaseTest {
         Response registerResponse = registerUser(createdUser);
         accessToken = registerResponse.path("accessToken");
 
-        Map<String, Object> orderBody = createOrderBody(VALID_INGREDIENT_1);
+        Map<String, Object> orderBody = createOrderBody(validBunId);
         Response response = createOrder(orderBody, accessToken);
 
         response.then()

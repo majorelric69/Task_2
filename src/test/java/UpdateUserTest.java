@@ -11,8 +11,10 @@ import static org.hamcrest.Matchers.equalTo;
 
 public class UpdateUserTest extends BaseTest {
 
+
     private User createdUser;
     private String accessToken;
+    private String secondUserToken;
 
     @Before
     public void createUserBeforeTest() {
@@ -25,6 +27,9 @@ public class UpdateUserTest extends BaseTest {
     public void tearDown() {
         if (accessToken != null && !accessToken.isEmpty()) {
             deleteUser(accessToken);
+        }
+        if (secondUserToken != null && !secondUserToken.isEmpty()) {
+            deleteUser(secondUserToken);
         }
     }
 
@@ -55,26 +60,21 @@ public class UpdateUserTest extends BaseTest {
                 .body("message", equalTo("You should be authorised"));
     }
 
+
     @Test
     @DisplayName("Изменение email на уже существующий")
     @Description("Проверка ошибки при использовании занятого email")
     public void updateUserWithExistingEmailTest() {
         User secondUser = generateUniqueUser();
         Response secondResponse = registerUser(secondUser);
-        String secondUserToken = secondResponse.path("accessToken");
+        secondUserToken = secondResponse.path("accessToken");
 
-        try {
-            createdUser.setEmail(secondUser.getEmail());
-            Response response = updateUser(createdUser, accessToken);
+        createdUser.setEmail(secondUser.getEmail());
+        Response response = updateUser(createdUser, accessToken);
 
-            response.then()
-                    .statusCode(403)
-                    .body("success", equalTo(false))
-                    .body("message", equalTo("User with such email already exists"));
-        } finally {
-            if (secondUserToken != null && !secondUserToken.isEmpty()) {
-                deleteUser(secondUserToken);
-            }
-        }
+        response.then()
+                .statusCode(403)
+                .body("success", equalTo(false))
+                .body("message", equalTo("User with such email already exists"));
     }
 }

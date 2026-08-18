@@ -7,6 +7,7 @@ import org.junit.Before;
 
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 
@@ -14,14 +15,40 @@ public class BaseTest {
 
     protected static final String BASE_URI = "https://stellarburgers.education-services.ru";
 
-    protected static final String VALID_INGREDIENT_1 = "61c0c5a71d1f82001bdaaa6d";
-    protected static final String VALID_INGREDIENT_2 = "61c0c5a71d1f82001bdaaa6f";
+    protected String validBunId;
+    protected String validIngredientId;
     protected static final String INVALID_INGREDIENT = "invalid_hash_12345";
 
     @Before
     public void setUp() {
         RestAssured.baseURI = BASE_URI;
         RestAssured.filters(new AllureRestAssured());
+        loadIngredients();
+    }
+    @Step("Загрузка ингредиентов через API")
+    protected void loadIngredients() {
+        Response response = getIngredients();
+        response.then().statusCode(200);
+
+        List<Map<String, Object>> ingredients = response.path("data");
+        for (Map<String, Object> ingredient : ingredients) {
+            String type = (String) ingredient.get("type");
+            String id = (String) ingredient.get("_id");
+
+            if ("bun".equals(type) && validBunId == null) {
+                validBunId = id;
+            } else if (!"bun".equals(type) && validIngredientId == null) {
+                validIngredientId = id;
+            }
+
+            if (validBunId != null && validIngredientId != null) {
+                break;
+            }
+        }
+
+        if (validBunId == null || validIngredientId == null) {
+            throw new RuntimeException("Не удалось загрузить необходимые ингредиенты");
+        }
     }
 
     @Step("Генерация уникального пользователя")

@@ -30,7 +30,7 @@ public class GetOrdersTest extends BaseTest {
         accessToken = registerResponse.path("accessToken");
 
         // Создаём заказ, чтобы было что получать
-        Map<String, Object> orderBody = createOrderBody(VALID_INGREDIENT_1, VALID_INGREDIENT_2);
+        Map<String, Object> orderBody = createOrderBody(validBunId, validIngredientId);
         createOrder(orderBody, accessToken);
 
         Response response = getOrders(accessToken);
